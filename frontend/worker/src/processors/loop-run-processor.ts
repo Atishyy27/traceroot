@@ -29,6 +29,7 @@ import { startLoopRun } from "../loops/start.js";
 import { windowHasTraces } from "../loops/window-traces.js";
 import {
   LOOP_AGENT_ABORT_SLACK_MS,
+  LOOP_CLAIM_WAIT_MS,
   isDurableLoopExecutionEnabled,
   loopRunConcurrency,
   loopRunTimeoutMs,
@@ -188,6 +189,7 @@ async function dispatchRun(params: AgentCallParams): Promise<void> {
     runId: params.runId,
     attempt: params.attempt,
     sessionId,
+    waitMs: LOOP_CLAIM_WAIT_MS,
     timeoutMs: params.timeoutMs,
     model: params.resolved?.model ?? null,
     provider: params.resolved?.providerName ?? null,

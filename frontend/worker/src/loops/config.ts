@@ -19,6 +19,8 @@ export const DEFAULT_LOOP_TICK_CRON = "*/5 * * * *";
 
 /** A run still "running" this long past its timeout belongs to a dead worker. */
 export const LOOP_RECLAIM_GRACE_MS = 5 * 60_000;
+/** A dispatched run no agent has claimed this long after it started is given up. */
+export const LOOP_CLAIM_WAIT_MS = 2 * 60 * 60_000;
 /** A reclaimed run is retried until it has been tried this many times, then failed. */
 export const LOOP_RUN_MAX_ATTEMPTS = 2;
 /** The agent call is aborted this long after the run's deadline. */

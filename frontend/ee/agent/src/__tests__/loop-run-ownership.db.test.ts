@@ -66,6 +66,7 @@ describe.skipIf(!enabled)("Loop session persistence on Postgres", () => {
         runId: run.id,
         attempt: 1,
         sessionId: session.id,
+        waitMs: 60_000,
         timeoutMs: 60_000,
         model: null,
         provider: null,
